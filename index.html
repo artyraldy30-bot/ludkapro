@@ -340,6 +340,7 @@ const SUPABASE_ANON_KEY = 'sb_publishable_iFyAF25Xhj0foNb70al-0w_WnrQbIzI'; // �
 /* ===================================================================================== */
 
 const REFRESH_MS = 15000;
+const SHOW_FROM = '2026-12-17T00:00:00+03:00'; // доска лидеров показывает спины с этой даты (время московское); старые записи остаются в базе
 const TAU = Math.PI*2;
 const $=id=>document.getElementById(id);
 const fmt=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,' ');
@@ -431,7 +432,7 @@ async function api(path,options={}){
 const rpc=(fn,body)=>api('rpc/'+fn,{method:'POST',body:JSON.stringify(body)});
 async function loadResults(){
  if(!configured)return;
- try{results=await api('results?select=id,name,amount,created_at&order=amount.desc,created_at.asc&limit=5000');renderResults()}catch(e){console.error(e)}
+ try{results=await api('results?select=id,name,amount,created_at&created_at=gte.'+encodeURIComponent(SHOW_FROM)+'&order=amount.desc,created_at.asc&limit=5000');renderResults()}catch(e){console.error(e)}
 }
 
 /* ---------- UI ---------- */
